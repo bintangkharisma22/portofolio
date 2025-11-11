@@ -93,6 +93,8 @@ let skillsAnimated = false;
 
 function animateSkills() {
     const skillsSection = document.getElementById('skills');
+    if (!skillsSection) return; // Safety check
+    
     const skillsSectionTop = skillsSection.getBoundingClientRect().top;
     const windowHeight = window.innerHeight;
 
@@ -112,59 +114,64 @@ animateSkills();
 // ==================== BACK TO TOP BUTTON ====================
 const backToTopButton = document.getElementById('backToTop');
 
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) {
-        backToTopButton.classList.add('show');
-    } else {
-        backToTopButton.classList.remove('show');
-    }
-});
-
-backToTopButton.addEventListener('click', () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+if (backToTopButton) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopButton.classList.add('show');
+        } else {
+            backToTopButton.classList.remove('show');
+        }
     });
-});
 
-// ==================== CONTACT FORM HANDLING ====================
+    backToTopButton.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// ==================== CONTACT FORM HANDLING (with safety check) ====================
 const contactForm = document.getElementById('contactForm');
 const formMessage = document.getElementById('formMessage');
 
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    // Get form values
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const subject = document.getElementById('subject').value;
-    const message = document.getElementById('message').value;
-    
-    // Basic validation
-    if (name && email && subject && message) {
-        // Simulate form submission
-        formMessage.textContent = 'Terima kasih! Pesan Anda telah terkirim. Saya akan segera menghubungi Anda.';
-        formMessage.className = 'form-message success';
+// Only add event listener if form exists
+if (contactForm && formMessage) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
         
-        // Reset form
-        contactForm.reset();
+        // Get form values
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
         
-        // Hide message after 5 seconds
-        setTimeout(() => {
-            formMessage.style.display = 'none';
-            formMessage.className = 'form-message';
-        }, 5000);
-    } else {
-        formMessage.textContent = 'Mohon isi semua field yang diperlukan.';
-        formMessage.className = 'form-message error';
-        
-        // Hide message after 5 seconds
-        setTimeout(() => {
-            formMessage.style.display = 'none';
-            formMessage.className = 'form-message';
-        }, 5000);
-    }
-});
+        // Basic validation
+        if (name && email && subject && message) {
+            // Simulate form submission
+            formMessage.textContent = 'Terima kasih! Pesan Anda telah terkirim. Saya akan segera menghubungi Anda.';
+            formMessage.className = 'form-message success';
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+                formMessage.className = 'form-message';
+            }, 5000);
+        } else {
+            formMessage.textContent = 'Mohon isi semua field yang diperlukan.';
+            formMessage.className = 'form-message error';
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+                formMessage.className = 'form-message';
+            }, 5000);
+        }
+    });
+}
 
 // ==================== TYPING EFFECT ====================
 const heroTitle = document.querySelector('.hero-title .gradient-text');
@@ -231,137 +238,6 @@ projectCards.forEach(card => {
     });
 });
 
-// ==================== LOADING ANIMATION ====================
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
-
-// ==================== CURSOR EFFECT (OPTIONAL) ====================
-const cursor = document.createElement('div');
-cursor.classList.add('cursor');
-document.body.appendChild(cursor);
-
-const cursorFollower = document.createElement('div');
-cursorFollower.classList.add('cursor-follower');
-document.body.appendChild(cursorFollower);
-
-let mouseX = 0;
-let mouseY = 0;
-let cursorX = 0;
-let cursorY = 0;
-let followerX = 0;
-let followerY = 0;
-
-document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-});
-
-// Custom cursor animation
-function animateCursor() {
-    // Smooth cursor movement
-    const delay = 0.1;
-    cursorX += (mouseX - cursorX) * delay;
-    cursorY += (mouseY - cursorY) * delay;
-    
-    const followerDelay = 0.05;
-    followerX += (mouseX - followerX) * followerDelay;
-    followerY += (mouseY - followerY) * followerDelay;
-    
-    cursor.style.left = cursorX + 'px';
-    cursor.style.top = cursorY + 'px';
-    
-    cursorFollower.style.left = followerX + 'px';
-    cursorFollower.style.top = followerY + 'px';
-    
-    requestAnimationFrame(animateCursor);
-}
-
-// Add cursor styles dynamically
-const cursorStyles = document.createElement('style');
-cursorStyles.textContent = `
-    .cursor,
-    .cursor-follower {
-        position: fixed;
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9999;
-        mix-blend-mode: difference;
-    }
-    
-    .cursor {
-        width: 10px;
-        height: 10px;
-        background-color: white;
-        transform: translate(-50%, -50%);
-    }
-    
-    .cursor-follower {
-        width: 40px;
-        height: 40px;
-        border: 2px solid white;
-        transform: translate(-50%, -50%);
-        transition: width 0.3s, height 0.3s;
-    }
-    
-    a:hover ~ .cursor-follower,
-    button:hover ~ .cursor-follower {
-        width: 60px;
-        height: 60px;
-    }
-    
-    @media screen and (max-width: 768px) {
-        .cursor,
-        .cursor-follower {
-            display: none;
-        }
-    }
-`;
-document.head.appendChild(cursorStyles);
-
-// Only enable cursor effect on desktop
-if (window.innerWidth > 768) {
-    animateCursor();
-}
-
-// ==================== PARALLAX EFFECT ====================
-const heroSection = document.querySelector('.hero');
-
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const parallaxSpeed = 0.5;
-    
-    if (heroSection) {
-        heroSection.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
-    }
-});
-
-// ==================== LAZY LOADING IMAGES ====================
-const images = document.querySelectorAll('img[data-src]');
-
-const imageObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const img = entry.target;
-            img.src = img.dataset.src;
-            img.removeAttribute('data-src');
-            observer.unobserve(img);
-        }
-    });
-});
-
-images.forEach(img => imageObserver.observe(img));
-
-// ==================== PREVENT CONTEXT MENU (OPTIONAL) ====================
-// Uncomment if you want to prevent right-click on images
-/*
-document.addEventListener('contextmenu', (e) => {
-    if (e.target.tagName === 'IMG') {
-        e.preventDefault();
-    }
-});
-*/
-
 // ==================== CONSOLE MESSAGE ====================
 console.log('%c👋 Halo! Terima kasih telah mengunjungi portfolio saya!', 
     'color: #6366f1; font-size: 20px; font-weight: bold;');
@@ -385,48 +261,21 @@ function debounce(func, wait = 10, immediate = true) {
     };
 }
 
-// Apply debounce to scroll events
-window.addEventListener('scroll', debounce(() => {
-    // Scroll-related code here
-}));
-
-// ==================== SERVICE WORKER (OPTIONAL PWA) ====================
-// Uncomment to enable service worker for PWA
-/*
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-            .then(registration => console.log('SW registered:', registration))
-            .catch(error => console.log('SW registration failed:', error));
-    });
-}
-*/
-
-// ==================== ANALYTICS (OPTIONAL) ====================
-// Add your analytics code here
-// Example: Google Analytics, Facebook Pixel, etc.
-
 // ==================== READY STATE ====================
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🎉 Website loaded successfully!');
-    
-    // Initialize any plugins or libraries here
-    // Example: AOS.init(), Swiper initialization, etc.
 });
 
 // ==================== ERROR HANDLING ====================
 window.addEventListener('error', (e) => {
     console.error('An error occurred:', e.error);
-    // You can send error reports to your server here
 });
 
 // ==================== ONLINE/OFFLINE STATUS ====================
 window.addEventListener('online', () => {
     console.log('✅ Connection restored');
-    // Show notification to user
 });
 
 window.addEventListener('offline', () => {
     console.log('❌ Connection lost');
-    // Show notification to user
 });

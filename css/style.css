@@ -238,7 +238,7 @@ section {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 80px;
+    padding-top: 120px;  /* INCREASED from 120px to 150px */
     background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
     position: relative;
 }
@@ -341,13 +341,17 @@ section {
     transform: translateY(-3px);
 }
 
-/* Hero Image */
+/* Hero Image - UPDATED: Smaller circle on desktop */
 .hero-image {
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .image-wrapper {
     width: 100%;
+    max-width: 380px;  /* DIPERKECIL: dari ~500px ke 380px */
     aspect-ratio: 1;
     background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
     border-radius: 50%;
@@ -356,23 +360,37 @@ section {
 
 .floating-icon {
     position: absolute;
-    width: 60px;
-    height: 60px;
+    width: 55px;  /* Diperkecil dari 60px */
+    height: 55px;
     background-color: white;
     border-radius: var(--border-radius-lg);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: var(--font-size-2xl);
+    font-size: 24px;
     box-shadow: var(--shadow-lg);
     animation: float 3s ease-in-out infinite;
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
 }
 
+.floating-icon:hover {
+    transform: scale(1.15);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    border-color: var(--primary-light);
+}
+
+/* Icon colors with gradient backgrounds */
 .icon-1 {
     top: 10%;
     right: 10%;
     color: #e34c26;
     animation-delay: 0s;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+}
+
+.icon-1:hover {
+    background: linear-gradient(135deg, #ffe5e5 0%, #fff5f5 100%);
 }
 
 .icon-2 {
@@ -380,6 +398,11 @@ section {
     right: -5%;
     color: #264de4;
     animation-delay: 0.5s;
+    background: linear-gradient(135deg, #f0f5ff 0%, #ffffff 100%);
+}
+
+.icon-2:hover {
+    background: linear-gradient(135deg, #e0edff 0%, #f0f5ff 100%);
 }
 
 .icon-3 {
@@ -387,6 +410,11 @@ section {
     right: 5%;
     color: #f0db4f;
     animation-delay: 1s;
+    background: linear-gradient(135deg, #fffef0 0%, #ffffff 100%);
+}
+
+.icon-3:hover {
+    background: linear-gradient(135deg, #fffce0 0%, #fffef0 100%);
 }
 
 .icon-4 {
@@ -394,36 +422,16 @@ section {
     right: 30%;
     color: #ff2d20;
     animation-delay: 1.5s;
+    background: linear-gradient(135deg, #fff0f0 0%, #ffffff 100%);
 }
 
-/* Scroll Indicator */
+.icon-4:hover {
+    background: linear-gradient(135deg, #ffe0e0 0%, #fff0f0 100%);
+}
+
+/* Scroll Indicator - HIDDEN */
 .scroll-indicator {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.scroll-indicator span {
-    display: block;
-    width: 20px;
-    height: 30px;
-    border: 2px solid var(--primary-color);
-    border-radius: 20px;
-    position: relative;
-}
-
-.scroll-indicator span::before {
-    content: '';
-    position: absolute;
-    top: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 8px;
-    background-color: var(--primary-color);
-    border-radius: 2px;
-    animation: scroll 2s infinite;
+    display: none;  /* DIHILANGKAN */
 }
 
 /* ==================== ABOUT SECTION ==================== */
@@ -728,8 +736,14 @@ section {
 
 .contact-content {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1fr;
     gap: var(--spacing-3xl);
+    justify-items: center;
+}
+
+.contact-info {
+    max-width: 600px;
+    text-align: center;
 }
 
 .contact-title {
@@ -750,12 +764,16 @@ section {
     flex-direction: column;
     gap: var(--spacing-lg);
     margin-bottom: var(--spacing-xl);
+    align-items: center;  /* CENTER ALL ITEMS */
 }
 
 .contact-item {
     display: flex;
-    gap: var(--spacing-md);
-    align-items: flex-start;
+    flex-direction: column;  /* VERTICAL STACK */
+    gap: var(--spacing-sm);
+    align-items: center;  /* CENTER EVERYTHING */
+    text-align: center;  /* CENTER TEXT */
+    max-width: 300px;  /* LIMIT WIDTH LIKE MOBILE */
 }
 
 .contact-icon {
@@ -785,69 +803,7 @@ section {
 .contact-socials {
     display: flex;
     gap: var(--spacing-md);
-}
-
-/* Contact Form */
-.contact-form-wrapper {
-    background-color: var(--bg-primary);
-    padding: var(--spacing-xl);
-    border-radius: var(--border-radius-xl);
-    box-shadow: var(--shadow-md);
-}
-
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-lg);
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-}
-
-.form-group label {
-    font-weight: 500;
-    color: var(--text-primary);
-}
-
-.form-group input,
-.form-group textarea {
-    padding: var(--spacing-md);
-    border: 2px solid var(--border-color);
-    border-radius: var(--border-radius-md);
-    font-size: var(--font-size-base);
-    transition: all var(--transition-base);
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    border-color: var(--primary-color);
-}
-
-.form-group textarea {
-    resize: vertical;
-}
-
-.form-message {
-    margin-top: var(--spacing-md);
-    padding: var(--spacing-md);
-    border-radius: var(--border-radius-md);
-    text-align: center;
-    display: none;
-}
-
-.form-message.success {
-    background-color: #d1fae5;
-    color: #065f46;
-    display: block;
-}
-
-.form-message.error {
-    background-color: #fee2e2;
-    color: #991b1b;
-    display: block;
+    justify-content: center;
 }
 
 /* ==================== FOOTER ==================== */
@@ -1007,6 +963,8 @@ section {
 }
 
 /* ==================== RESPONSIVE DESIGN ==================== */
+
+/* Tablet & Below - HIDE CIRCLE, SHOW ONLY TEXT */
 @media screen and (max-width: 1024px) {
     :root {
         --font-size-5xl: 40px;
@@ -1014,17 +972,29 @@ section {
         --font-size-3xl: 26px;
     }
     
-    .hero-content,
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+        text-align: center;
+    }
+    
+    /* HIDE CIRCLE & ICONS on tablet and mobile */
+    .hero-image {
+        display: none;  /* DIHILANGKAN UNTUK TABLET & MOBILE */
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
     .about-content,
     .contact-content {
         grid-template-columns: 1fr;
         gap: var(--spacing-xl);
-    }
-    
-    .hero-image {
-        order: -1;
-        max-width: 400px;
-        margin: 0 auto;
     }
     
     .about-info {
@@ -1056,6 +1026,7 @@ section {
         padding: var(--spacing-xl);
         box-shadow: var(--shadow-xl);
         transition: right var(--transition-base);
+        z-index: 999;
     }
     
     .nav-menu.active {
@@ -1064,6 +1035,12 @@ section {
     
     .hero-buttons {
         flex-direction: column;
+        width: 100%;
+    }
+    
+    .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
     }
     
     .projects-grid {
@@ -1079,6 +1056,12 @@ section {
         right: 20px;
         width: 45px;
         height: 45px;
+    }
+    
+    .contact-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
     }
 }
 
@@ -1106,12 +1089,6 @@ section {
         font-size: var(--font-size-lg);
     }
     
-    .floating-icon {
-        width: 50px;
-        height: 50px;
-        font-size: var(--font-size-xl);
-    }
-    
     .about-info {
         gap: var(--spacing-md);
     }
@@ -1119,5 +1096,9 @@ section {
     .info-item {
         flex-direction: column;
         text-align: center;
+    }
+    
+    .section-title {
+        font-size: var(--font-size-3xl);
     }
 }
